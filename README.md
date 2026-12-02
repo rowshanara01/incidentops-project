@@ -4,7 +4,7 @@
 
 **Live Demo:**  
 ****Tech Stack:** React · TypeScript · Node.js · Express · PostgreSQL · HMAC JWT  token
-**Target Role Alignment:** Full-Stack Software Engineer
+****Target Role Alignment:** Full-Stack Software Engineer
 
 ---
 
