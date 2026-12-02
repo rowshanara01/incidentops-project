@@ -22,7 +22,7 @@ Designed the PostgreSQL user/incident/audit schema, implemented scrypt+HMAC auth
 - ****Outcome:** Eliminated 100% of lost status transitions during concurrent multi-tab simulation.
 
 #### Issue 2: Viewer role seeing restricted mutation controls before API rejection ####
-- **What Went Wrong (Symptom):** Read-only users saw enabled Resolve buttons and only learned they lacked permission after a failed network call.
+- ****What Went Wrong (Symptom):** Read-only users saw enabled Resolve buttons and only learned they lacked permission after a failed network call.
 - **Root Cause:** Authorization checks lived only in backend middleware with no shared capability matrix on the frontend.
 - **How I Solved It:** Created a deterministic `canTransition(role, action)` permission policy shared across UI guards and server route checks.
 - **Outcome:** Zero unauthorized mutation attempts from the UI while retaining strict server-side enforcement.
