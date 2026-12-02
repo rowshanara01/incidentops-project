@@ -34,7 +34,7 @@ Designed the PostgreSQL user/incident/audit schema, implemented scrypt+HMAC auth
 - **Outcome:** Smooth typing and instant filtering even with live SLA timers running across all active incidents.
 
 #### Issue 4: Client-spoofable role headers allowing unauthorized privilege escalation ####
-- **What Went Wrong (Symptom):** Sending a custom x-role: admin header from the browser let any unauthenticated user reopen or mutate incidents.
+- ****What Went Wrong (Symptom):** Sending a custom x-role: admin header from the browser let any unauthenticated user reopen or mutate incidents.
 - **Root Cause:** Role authorization trusted a client-supplied HTTP header instead of verifying a signed session token against database user records.
 - **How I Solved It:** Added scrypt password hashing, HMAC-SHA256 Bearer tokens, first-run workspace Admin setup, and server-side RBAC team role management persisted in PostgreSQL.
 - **Outcome:** Zero privilege escalation paths; every create, transition, note edit, reopen, and delete endpoint enforces verified server roles.
