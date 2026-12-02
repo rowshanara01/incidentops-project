@@ -18,7 +18,7 @@ Designed the PostgreSQL user/incident/audit schema, implemented scrypt+HMAC auth
 #### Issue 1: Silent overwrites when two engineers update the same incident simultaneously ####
 - ****What Went Wrong (Symptom):** Responder A changed an incident to Mitigated while Responder B accidentally overwrote it back to Investigating with stale form data.
 - ****Root Cause:** The PATCH endpoint accepted status updates blindly without verifying whether the client held the latest row version.
-- **How I Solved It:** Added an integer `version` column to the incidents table (`WHERE id = $1 AND version = $2`), returning HTTP 409 Conflict on mismatch and rolling back the optimistic UI update cleanly.
+- ****How I Solved It:** Added an integer `version` column to the incidents table (`WHERE id = $1 AND version = $2`), returning HTTP 409 Conflict on mismatch and rolling back the optimistic UI update cleanly.
 - **Outcome:** Eliminated 100% of lost status transitions during concurrent multi-tab simulation.
 
 #### Issue 2: Viewer role seeing restricted mutation controls before API rejection ####
