@@ -25,7 +25,7 @@ Designed the PostgreSQL user/incident/audit schema, implemented scrypt+HMAC auth
 - ****What Went Wrong (Symptom):** Read-only users saw enabled Resolve buttons and only learned they lacked permission after a failed network call.
 - ****Root Cause:** Authorization checks lived only in backend middleware with no shared capability matrix on the frontend.
 - ****How I Solved It:** Created a deterministic `canTransition(role, action)` permission policy shared across UI guards and server route checks.
-- **Outcome:** Zero unauthorized mutation attempts from the UI while retaining strict server-side enforcement.
+- **** Outcome:** Zero unauthorized mutation attempts from the UI while retaining strict server-side enforcement.
 
 #### Issue 3: SLA countdown timers triggering full-table re-renders every second ####
 - ****What Went Wrong (Symptom):** Running a 1-second setInterval for SLA countdowns caused the entire incident queue and filter controls to re-render continuously, slowing input typing.
